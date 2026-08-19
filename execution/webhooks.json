@@ -1,0 +1,21 @@
+{
+  "webhooks": [
+    {
+      "slug": "crash-out",
+      "directive": "crash_out.md",
+      "description": "Nightly end-of-day shutdown. Briefs tomorrow's calendar plus open items, emails it, signs off in Slack.",
+      "tools": ["read_calendar", "read_sheet", "send_email", "post_slack"],
+      "defaults": {
+        "to": "SHUTDOWN_EMAIL_TO",
+        "sheet_id": "OPEN_ITEMS_SHEET_ID",
+        "calendar_id": "CALENDAR_ID"
+      }
+    },
+    {
+      "slug": "example-digest",
+      "directive": "example_digest.md",
+      "description": "Reference webhook. Reads a sheet and emails a summary. Safe to delete once you have real ones.",
+      "tools": ["read_sheet", "send_email"]
+    }
+  ]
+}
